@@ -1,30 +1,18 @@
-export const getStorage = (key, initialValue) => {
+// src/utils/storage.js
+export const getStorage = (key, defaultValue) => {
+  const stored = localStorage.getItem(key);
   try {
-    const item = window.localStorage.getItem(key);
-    return item ? JSON.parse(item) : initialValue;
-  } catch (error) {
-    console.error("Storage read error:", error);
-    return initialValue;
+    return stored ? JSON.parse(stored) : defaultValue;
+  } catch (e) {
+    return defaultValue;
   }
 };
 
 export const setStorage = (key, value) => {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch (error) {
-    console.error("Storage write error:", error);
-  }
+  localStorage.setItem(key, JSON.stringify(value));
 };
 
-// Seeded Default States
-export const defaultTodos = [
-  { id: 1, text: "Solve 2 LeetCode problems", completed: false }
-];
-
-export const defaultExpenses = [
-  { id: 1, amount: 150, category: "Food", note: "Snacks", date: new Date().toISOString() }
-];
-
-export const defaultHabits = [
-  { id: 1, name: "DSA Practice", days: [false, false, false, false, false, false, false] }
-];
+// VITE NEEDS THESE TO BE EXPLICITLY DEFINED
+export const defaultExpenses = [];
+export const defaultTodos = []; 
+export const defaultHabits = [];

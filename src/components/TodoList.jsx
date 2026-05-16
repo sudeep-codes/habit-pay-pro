@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getStorage, setStorage, defaultTodos } from '../utils/storage';
 import { Trash2 } from 'lucide-react';
+// Ensure this import matches exactly what we put in storage.js
 
 const TodoList = () => {
   const [todos, setTodos] = useState([]);
