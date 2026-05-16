@@ -1,31 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HabitP@y</title>
+    <title>HabitP@y OS</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              matrix: {
-                dark: '#000000',
-                green: '#00FF41',
-                dim: '#008F11'
-              }
-            },
-            fontFamily: {
-              mono: ['"Courier New"', 'Courier', 'monospace'],
+              'matrix-green': '#00ff41',
             }
           }
         }
       }
     </script>
   </head>
-  <body class="bg-black text-[#00FF41] font-mono m-0 overflow-x-hidden">
+  <body class="bg-black">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
