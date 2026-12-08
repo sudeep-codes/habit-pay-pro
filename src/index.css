@@ -1,11 +1,341 @@
-/* Custom Scrollbar configuration for your terminal grids */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafafa;
+  --dot: #cbd5e1;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #000000;
+  --hairline: #e2e8f0;
+  --cell-empty: #f1f5f9;
+  --cell-empty-hover: #e2e8f0;
+  --sim-red: #EF4444;
+  --sim-red-hover: #EF4444;
+  --primary-ink: #ffffff;
+  --shadow-card: 4px 4px 0 var(--border);
+  --shadow-btn: 3px 3px 0 var(--border);
+  --shadow-btn-hover: 1px 1px 0 var(--border);
+  --shadow-pill: 2px 2px 0 var(--border);
+
+  /* Finalized two-color accent palette (#FDE047 & #EF4444) */
+  --acc-yellow: #FDE047;
+  --acc-blue: #FDE047;
+  --acc-green: #FDE047;
+  --acc-purple: #FDE047;
+  --acc-coral: #EF4444;
+  --acc-orange: #FDE047;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #13161a;
+  --dot: #2a3038;
+  --surface: #1b2028;
+  --surface-elevated: #22272d;
+  --ink: #eceff1;
+  --muted: #8d949b;
+  --border: #000000;
+  --hairline: #2b3139;
+  --cell-empty: #22272d;
+  --cell-empty-hover: #2d343d;
+  --sim-red: #DC2626;
+  --sim-red-hover: #DC2626;
+  --primary-ink: #ffffff;
+
+  /* Slightly darkened #FDE047 & #EF4444 to complement dark theme */
+  --acc-yellow: #EAB308;
+  --acc-blue: #EAB308;
+  --acc-green: #EAB308;
+  --acc-purple: #EAB308;
+  --acc-coral: #DC2626;
+  --acc-orange: #EAB308;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header Bar */
+.app-header {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.brand-pill {
+  background: var(--acc-yellow);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: var(--shadow-pill);
+  color: #0f172a;
+}
+
+/* Cards */
+.nb-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.nb-card-header {
+  border-bottom: 2px solid var(--border);
+}
+
+.nb-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+}
+
+.nb-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.nb-btn {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.nb-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-btn-hover);
+  background: var(--surface-elevated);
+}
+
+.nb-btn.active {
+  background: var(--acc-blue);
+  color: #0f172a;
+}
+
+.nb-btn.primary {
+  background: var(--sim-red);
+  color: var(--primary-ink);
+}
+
+.nb-btn.primary:hover {
+  background: var(--sim-red-hover);
+}
+
+/* Inputs & Selects */
+.nb-input {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  outline: none;
+  transition: box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.nb-input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nb-input:focus {
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+/* Habit Day Cells */
+.habit-cell {
+  background: var(--cell-empty);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.12s linear, color 0.12s linear, transform 0.08s ease;
+}
+
+.habit-cell:hover {
+  background: var(--cell-empty-hover);
+}
+
+.habit-cell.filled {
+  background: var(--sim-red);
+  color: var(--primary-ink);
+}
+
+.habit-cell.filled:hover {
+  background: var(--sim-red-hover);
+}
+
+.habit-cell.today-ring {
+  outline: 2px solid var(--border);
+  outline-offset: 1px;
+}
+
+/* Subtle row items */
+.nb-row {
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
+  height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
+  background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: currentColor;
-  border-radius: 2px;
+  background: var(--muted);
+  border-radius: 999px;
+  opacity: 0.4;
+}
+
+/* Radial Calendar SVG Styles */
+.cal-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.cell-arc {
+  stroke: var(--border);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 180ms ease, filter 120ms ease;
+}
+
+.cell-arc:hover {
+  filter: brightness(0.95);
+}
+
+.cal-num {
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  transition: fill 180ms ease;
+}
+
+.today-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.selected-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cal-wd {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.cal-big {
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-sub {
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cal-slide-next {
+  animation: slideFromRight 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cal-slide-prev {
+  animation: slideFromLeft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

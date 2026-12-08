@@ -1,60 +1,29 @@
-HabitP@y Pro ⚡
-Hyper-Minimalist Personal Telemetry Mainframe for Systems-Driven Self-Optimization
+# HabitP@y
 
-"Systems over goals. One percent better every single day."
+A clean, client-side personal productivity and payment tracking workspace built with React, Vite, and Tailwind CSS.
 
-HabitP@y OS v2.0 is a modular personal productivity and telemetry dashboard engineered to transform everyday habits into measurable system processes. Built with React, Vite, and Tailwind CSS, the application provides an operating-system-inspired interface for tracking sleep, habits, finances, and task execution.
+## Modules
 
-Designed as a lightweight client-side application with zero backend dependencies, HabitP@y OS v2.0 emphasizes deterministic workflows, data visualization, and resilient browser-side persistence.
+1. **Dashboard (`DashboardView` + `RadialMonthCalendar`)**
+   - **Left:** Current-month SVG radial calendar with Mon/Sun week toggle, today highlight ring, clickable dates, and percentage-based cell color shading reflecting daily task completion.
+   - **Right:** All remaining tasks (To-Dos + Habits) for the selected day, live completion progress bar, and quick-add task input.
+2. **To-Do & Habit Tracker (`ProductivityView`)**
+   - **To-Do List (`TodoPanel`)**: Daily task list with date assignment, priority flag, status filters (`All`, `Active`, `Done`), and bulk clear for completed items.
+   - **Habit Tracker (`HabitPanel`)**: Date-accurate 30-day rolling habit grid with today check-ins, today-ring highlights, completion percentage, and consecutive streak tracking.
+3. **Payment Tracker (`PaymentTracker`)**
+   - Log expenses and income in `₹` with category, date, and notes.
+   - Live summary KPIs (Total Spent, Total Income, Net Balance) and searchable/filterable transaction history.
 
-🚀 Project Evolution & Context
+> Sleep tracking has been removed from this rebuild.
 
-HabitP@y began as a collaborative engineering project developed during university coursework. The original implementation served as a functional prototype demonstrating the concept of integrating multiple productivity modules into a single web application.
+## Design System
 
-This repository, however, represents a complete standalone refactor and independent architectural redesign.
+See [`Docs/Design.md`](./Docs/Design.md) for the full **Neubrutalist (Light)** and **Minimalist (Dark)** theme specifications, radial calendar geometry, and percentage shading tokens.
 
-Independent v2.0 Upgrade Highlights
-Complete codebase restructuring from the original prototype
-Modular sandbox-based routing system
-Defensive state restoration and cache validation
-Improved UI consistency and theme override engine
-Rewritten analytics and visualization modules
-Production-oriented architecture suitable for portfolio deployment
+## Scripts
 
-While the conceptual blueprint was initially explored in a group academic setting, HabitP@y OS v2.0 is entirely maintained, optimized, and extended as an independent personal project.
-
-🏗️ Architecture Overview
-
-HabitP@y Pro follows a Sandboxed Module Router architecture.
-
-Rather than relying on a monolithic single-page scroll layout, each subsystem is encapsulated as an isolated React component. Modules are dynamically loaded through a state-routing matrix within App.jsx, leveraging React's cloneElement() engine to inject shared props and maintain strict component isolation.
-
-Core Architectural Principles
-Module Isolation — Each feature functions as an independent sandbox
-Centralized Routing Matrix — State-driven component rendering
-Persistent Local Cache Layer — Browser-based storage abstraction
-Defensive Rendering — Protection against corrupt legacy data
-Zero Backend Dependencies — Fully client-side application
-📁 Project Structure
-HabitPay-Pro/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── HabitMatrix.jsx
-│   │   ├── SleepOptimizer.jsx
-│   │   ├── FinancialTerminal.jsx
-│   │   ├── TaskQueue.jsx
-│   │   ├── Header.jsx
-│   │   └── ThemeToggle.jsx
-│   │
-│   ├── utils/
-│   │   └── storage.js
-│   │
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-└── README.md
+```bash
+npm run dev      # Start development server
+npm run lint     # Run ESLint
+npm run build    # Build production bundle
+```

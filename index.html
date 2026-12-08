@@ -1,25 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HabitP@y OS</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
+    <title>HabitP@y</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              'matrix-green': '#00ff41',
-            }
+      (function () {
+        try {
+          var saved = localStorage.getItem('habitpay_theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
           }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
-      }
+      })();
     </script>
   </head>
-  <body class="bg-black">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
